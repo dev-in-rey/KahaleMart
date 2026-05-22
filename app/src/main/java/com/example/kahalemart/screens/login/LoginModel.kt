@@ -3,7 +3,8 @@ package com.example.kahalemart.screens.login
 import com.example.kahalemart.data.repository.UserRepository
 
 class LoginModel {
-    fun login(username: String, pass: String): Boolean {
-        return UserRepository.login(username, pass)
+
+    fun login(email: String, password: String): Boolean {
+        return UserRepository.login(email, password)
     }
 }

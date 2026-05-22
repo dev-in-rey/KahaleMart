@@ -1,19 +1,22 @@
 package com.example.kahalemart.screens.login
 
 class LoginPresenter(val view: LoginContract.View) : LoginContract.Presenter {
-    
+
     val model = LoginModel()
-    
-    override fun attemptLogin(username: String, password: String) {
+
+    override fun attemptLogin(email: String, password: String) {
         when {
-            username.isEmpty() || password.isEmpty() -> {
-                view.showLoginError("Fields cannot be empty")
+            email.trim().isEmpty() -> {
+                view.showLoginError("Email cannot be empty")
             }
-            model.login(username, password) -> {
+            password.trim().isEmpty() -> {
+                view.showLoginError("Password cannot be empty")
+            }
+            model.login(email.trim(), password) -> {
                 view.showLoginSuccess()
             }
             else -> {
-                view.showLoginError("Invalid credentials")
+                view.showLoginError("Invalid email or password")
             }
         }
     }

@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">KahaleMart</string>
+    <string name="app_subtitle">Fresh groceries at your door</string>
+    <string name="login_title">Login</string>
+    <string name="email_hint">your@email.com</string>
+    <string name="password_hint">••••••••</string>
+    <string name="create_account_prompt">Don\'t have an account? </string>
+    <string name="create_account_link">Create Account</string>
 </resources>
