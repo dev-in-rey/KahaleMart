@@ -1,15 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Orders Screen Layout with scrollable content and sticky bottom navigation -->
-<!-- Location: app/src/main/res/layout/activity_orders.xml -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFF8E1">
-
-    <!-- ============================================================ -->
-    <!-- MAIN ORDERS CONTENT (visible when orders exist) -->
-    <!-- ============================================================ -->
     <LinearLayout
         android:id="@+id/linearlayoutOrdersContent"
         android:layout_width="0dp"
@@ -20,8 +14,6 @@
         app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
-
-        <!-- Header Card: My Orders + Subtitle -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -30,8 +22,6 @@
             android:padding="20dp"
             android:layout_margin="16dp"
             android:elevation="2dp">
-
-            <!-- Title -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -39,8 +29,6 @@
                 android:textSize="24sp"
                 android:textStyle="bold"
                 android:textColor="#333333"/>
-
-            <!-- Subtitle -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -48,10 +36,7 @@
                 android:textSize="14sp"
                 android:textColor="#999999"
                 android:layout_marginTop="4dp"/>
-
         </LinearLayout>
-
-        <!-- Orders RecyclerView -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerviewOrders"
             android:layout_width="match_parent"
@@ -60,12 +45,7 @@
             android:clipToPadding="false"
             android:paddingTop="4dp"
             android:paddingBottom="8dp"/>
-
     </LinearLayout>
-
-    <!-- ============================================================ -->
-    <!-- EMPTY STATE (visible when no orders exist) -->
-    <!-- ============================================================ -->
     <LinearLayout
         android:id="@+id/linearlayoutEmptyState"
         android:layout_width="0dp"
@@ -78,8 +58,6 @@
         app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
-
-        <!-- Empty icon -->
         <ImageView
             android:layout_width="80dp"
             android:layout_height="80dp"
@@ -87,8 +65,6 @@
             android:contentDescription="No orders"
             android:tint="#CCCCCC"
             android:layout_marginBottom="16dp"/>
-
-        <!-- Empty message -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -97,8 +73,6 @@
             android:textStyle="bold"
             android:textColor="#666666"
             android:layout_marginBottom="8dp"/>
-
-        <!-- Sub-message -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -107,8 +81,6 @@
             android:textColor="#999999"
             android:layout_marginBottom="24dp"
             android:gravity="center"/>
-
-        <!-- Start Shopping Button -->
         <Button
             android:id="@+id/buttonStartShopping"
             android:layout_width="wrap_content"
@@ -120,12 +92,7 @@
             android:backgroundTint="#2E7D32"
             android:paddingStart="32dp"
             android:paddingEnd="32dp"/>
-
     </LinearLayout>
-
-    <!-- ============================================================ -->
-    <!-- STICKY BOTTOM NAVIGATION -->
-    <!-- ============================================================ -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigation"
         android:layout_width="0dp"
@@ -138,5 +105,4 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

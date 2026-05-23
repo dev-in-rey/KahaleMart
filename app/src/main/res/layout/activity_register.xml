@@ -167,7 +167,7 @@
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:hint="+1 (555) 000-0000"
+                    android:hint="+63 912 345 6789"
                     android:textColorHint="#AAAAAA"
                     android:textColor="#333333"
                     android:textSize="14sp"

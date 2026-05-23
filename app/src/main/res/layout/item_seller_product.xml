@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Seller Inventory Item Layout -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -8,8 +7,6 @@
     android:padding="12dp"
     android:layout_marginBottom="8dp"
     android:gravity="center_vertical">
-
-    <!-- Product Name -->
     <TextView
         android:id="@+id/textviewSellerProductName"
         android:layout_width="0dp"
@@ -21,8 +18,6 @@
         android:textColor="#333333"
         android:maxLines="1"
         android:ellipsize="end"/>
-
-    <!-- Quantity -->
     <TextView
         android:id="@+id/textviewSellerProductQty"
         android:layout_width="wrap_content"
@@ -32,8 +27,6 @@
         android:textColor="#666666"
         android:layout_marginStart="8dp"
         android:layout_marginEnd="12dp"/>
-
-    <!-- Price -->
     <TextView
         android:id="@+id/textviewSellerProductPrice"
         android:layout_width="wrap_content"
@@ -42,5 +35,4 @@
         android:textSize="14sp"
         android:textStyle="bold"
         android:textColor="#2E7D32"/>
-
 </LinearLayout>

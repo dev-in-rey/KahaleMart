@@ -1,44 +1,38 @@
 package com.example.kahalemart.data.repository
-
-/**
- * Session Repository - Singleton session manager
- * Location: app/src/main/java/com/example/kahalemart/data/repository/SessionRepository.kt
- *
- * Manages the current user session globally.
- * Stores the logged-in user's details for use across the app.
- */
 object SessionRepository {
-
-    // Current logged-in user details
-    var currentUserName: String = "John Doe"
-    var currentUserEmail: String = "john.doe@email.com"
-    var currentUserPhone: String = "+1 (555) 123-4567"
-
-    /**
-     * Set the logged-in user session after successful login.
-     *
-     * @param email The user's email used to log in
-     */
+    var currentUserName: String = ""
+    var currentUserEmail: String = ""
+    var currentUserPhone: String = ""
     fun setLoggedInUser(email: String) {
+        val profile = UserRepository.getProfile(email)
         currentUserEmail = email
-        // Derive a display name from the email (before the @)
-        currentUserName = email.substringBefore("@")
-            .replace(".", " ")
-            .split(" ")
-            .joinToString(" ") { it.replaceFirstChar { c -> c.uppercase() } }
+        currentUserName = profile?.fullName?.takeIf { it.isNotEmpty() }
+            ?: deriveNameFromEmail(email)
+        currentUserPhone = profile?.phone ?: ""
+        PreferencesRepository.saveUserSession(
+            email = currentUserEmail,
+            fullName = currentUserName,
+            phone = currentUserPhone
+        )
     }
-
-    /**
-     * Clear the session on logout.
-     */
+    fun restoreSessionFromPreferences() {
+        if (PreferencesRepository.hasUserSession()) {
+            currentUserEmail = PreferencesRepository.getSavedEmail()
+            currentUserName = PreferencesRepository.getSavedFullName()
+            currentUserPhone = PreferencesRepository.getSavedPhone()
+        }
+    }
     fun clearSession() {
         currentUserName = ""
         currentUserEmail = ""
         currentUserPhone = ""
+        PreferencesRepository.clearUserSession()
     }
-
-    /**
-     * Check if a user is currently logged in.
-     */
     fun isLoggedIn(): Boolean = currentUserEmail.isNotEmpty()
+    private fun deriveNameFromEmail(email: String): String {
+        return email.substringBefore("@")
+            .replace(".", " ")
+            .split(" ")
+            .joinToString(" ") { it.replaceFirstChar { c -> c.uppercase() } }
+    }
 }

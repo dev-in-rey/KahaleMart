@@ -1,17 +1,7 @@
 package com.example.kahalemart.screens.cart
-
 import com.example.kahalemart.data.models.CartItem
 import com.example.kahalemart.utils.NavDestination
-
-/**
- * Contract Interface for Cart Screen
- * Location: app/src/main/java/com/example/kahalemart/screens/cart/CartContract.kt
- *
- * Navigation is handled via NavigableView (navigateTo) for bottom nav,
- * plus a special navigateToOrdersAfterCheckout for the checkout flow.
- */
 interface CartContract {
-
     interface View {
         fun showEmptyState()
         fun showCartContent()
@@ -22,7 +12,6 @@ interface CartContract {
         fun navigateTo(destination: NavDestination)
         fun navigateToOrdersAfterCheckout()
     }
-
     interface Presenter {
         fun loadCart()
         fun onIncreaseQuantity(position: Int)

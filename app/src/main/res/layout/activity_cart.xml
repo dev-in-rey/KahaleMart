@@ -1,15 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Cart Screen Layout with scrollable content and sticky bottom navigation -->
-<!-- Location: app/src/main/res/layout/activity_cart.xml -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFFFFF">
-
-    <!-- ============================================================ -->
-    <!-- MAIN CART CONTENT (visible when cart has items) -->
-    <!-- ============================================================ -->
     <LinearLayout
         android:id="@+id/linearlayoutCartContent"
         android:layout_width="0dp"
@@ -20,8 +14,6 @@
         app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
-
-        <!-- Header: Back Arrow + Title + Item Count Badge -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -31,8 +23,6 @@
             android:paddingEnd="16dp"
             android:paddingTop="16dp"
             android:paddingBottom="12dp">
-
-            <!-- Back Arrow -->
             <ImageView
                 android:id="@+id/imageviewBack"
                 android:layout_width="28dp"
@@ -40,8 +30,6 @@
                 android:src="@android:drawable/ic_menu_revert"
                 android:contentDescription="Go back"
                 android:tint="#333333"/>
-
-            <!-- Title -->
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -51,8 +39,6 @@
                 android:textStyle="bold"
                 android:textColor="#333333"
                 android:layout_marginStart="12dp"/>
-
-            <!-- Item Count Badge -->
             <TextView
                 android:id="@+id/textviewItemCountBadge"
                 android:layout_width="28dp"
@@ -63,23 +49,17 @@
                 android:textColor="#FFFFFF"
                 android:gravity="center"
                 android:background="@drawable/bg_item_count_badge"/>
-
         </LinearLayout>
-
-        <!-- Scrollable area: Cart Items + Summary -->
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
             android:fillViewport="true">
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:paddingBottom="16dp">
-
-                <!-- Cart Items RecyclerView -->
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recyclerviewCartItems"
                     android:layout_width="match_parent"
@@ -87,8 +67,6 @@
                     android:nestedScrollingEnabled="false"
                     android:clipToPadding="false"
                     android:paddingTop="8dp"/>
-
-                <!-- Promo Code Section -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -98,22 +76,18 @@
                     android:layout_marginStart="16dp"
                     android:layout_marginEnd="16dp"
                     android:layout_marginTop="16dp">
-
-                    <!-- Promo Code Label -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
                         android:layout_marginBottom="8dp">
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="◇"
                             android:textSize="16sp"
                             android:textColor="#FFA000"/>
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -121,10 +95,7 @@
                             android:textSize="14sp"
                             android:textStyle="bold"
                             android:textColor="#333333"/>
-
                     </LinearLayout>
-
-                    <!-- Promo Code Input -->
                     <EditText
                         android:id="@+id/edittextPromoCode"
                         android:layout_width="match_parent"
@@ -137,10 +108,7 @@
                         android:paddingStart="12dp"
                         android:paddingEnd="12dp"
                         android:singleLine="true"/>
-
                 </LinearLayout>
-
-                <!-- Order Summary Section -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -148,14 +116,11 @@
                     android:paddingStart="16dp"
                     android:paddingEnd="16dp"
                     android:layout_marginTop="20dp">
-
-                    <!-- Subtotal Row -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:layout_marginBottom="8dp">
-
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -163,7 +128,6 @@
                             android:text="Subtotal"
                             android:textSize="14sp"
                             android:textColor="#666666"/>
-
                         <TextView
                             android:id="@+id/textviewSubtotal"
                             android:layout_width="wrap_content"
@@ -171,16 +135,12 @@
                             android:text="₱0.00"
                             android:textSize="14sp"
                             android:textColor="#333333"/>
-
                     </LinearLayout>
-
-                    <!-- Delivery Fee Row -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:layout_marginBottom="12dp">
-
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -188,7 +148,6 @@
                             android:text="Delivery Fee"
                             android:textSize="14sp"
                             android:textColor="#666666"/>
-
                         <TextView
                             android:id="@+id/textviewDeliveryFee"
                             android:layout_width="wrap_content"
@@ -196,23 +155,17 @@
                             android:text="₱4.99"
                             android:textSize="14sp"
                             android:textColor="#333333"/>
-
                     </LinearLayout>
-
-                    <!-- Divider -->
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:background="#E0E0E0"
                         android:layout_marginBottom="12dp"/>
-
-                    <!-- Total Row -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:layout_marginBottom="20dp">
-
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -221,7 +174,6 @@
                             android:textSize="18sp"
                             android:textStyle="bold"
                             android:textColor="#333333"/>
-
                         <TextView
                             android:id="@+id/textviewTotal"
                             android:layout_width="wrap_content"
@@ -230,10 +182,7 @@
                             android:textSize="18sp"
                             android:textStyle="bold"
                             android:textColor="#2E7D32"/>
-
                     </LinearLayout>
-
-                    <!-- Proceed to Checkout Button -->
                     <Button
                         android:id="@+id/buttonCheckout"
                         android:layout_width="match_parent"
@@ -243,18 +192,10 @@
                         android:textColor="#FFFFFF"
                         android:textAllCaps="false"
                         android:backgroundTint="#2E7D32"/>
-
                 </LinearLayout>
-
             </LinearLayout>
-
         </ScrollView>
-
     </LinearLayout>
-
-    <!-- ============================================================ -->
-    <!-- EMPTY STATE (visible when cart is empty) -->
-    <!-- ============================================================ -->
     <LinearLayout
         android:id="@+id/linearlayoutEmptyState"
         android:layout_width="0dp"
@@ -267,8 +208,6 @@
         app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
-
-        <!-- Empty cart icon -->
         <ImageView
             android:layout_width="80dp"
             android:layout_height="80dp"
@@ -276,8 +215,6 @@
             android:contentDescription="Empty cart"
             android:tint="#CCCCCC"
             android:layout_marginBottom="16dp"/>
-
-        <!-- Empty message -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -286,8 +223,6 @@
             android:textStyle="bold"
             android:textColor="#666666"
             android:layout_marginBottom="8dp"/>
-
-        <!-- Sub-message -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -296,8 +231,6 @@
             android:textColor="#999999"
             android:layout_marginBottom="24dp"
             android:gravity="center"/>
-
-        <!-- Go Shopping Button -->
         <Button
             android:id="@+id/buttonGoShopping"
             android:layout_width="wrap_content"
@@ -309,12 +242,7 @@
             android:backgroundTint="#2E7D32"
             android:paddingStart="32dp"
             android:paddingEnd="32dp"/>
-
     </LinearLayout>
-
-    <!-- ============================================================ -->
-    <!-- STICKY BOTTOM NAVIGATION -->
-    <!-- ============================================================ -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigation"
         android:layout_width="0dp"
@@ -327,5 +255,4 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
-
 </androidx.constraintlayout.widget.ConstraintLayout>
