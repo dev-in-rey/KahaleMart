@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category Item Layout for Horizontal RecyclerView -->
+<!-- Location: app/src/main/res/layout/item_category.xml -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
+
+    <!-- Category Icon Container -->
+    <LinearLayout
+        android:id="@+id/linearlayoutCategoryIcon"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/bg_category_circle">
+
+        <!-- Category Icon -->
+        <ImageView
+            android:id="@+id/imageviewCategoryIcon"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:contentDescription="Category icon"
+            android:tint="#2E7D32"/>
+
+    </LinearLayout>
+
+    <!-- Category Name -->
+    <TextView
+        android:id="@+id/textviewCategoryName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Category"
+        android:textSize="11sp"
+        android:textColor="#333333"
+        android:layout_marginTop="6dp"
+        android:gravity="center"/>
+
+</LinearLayout>

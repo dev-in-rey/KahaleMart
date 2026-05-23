@@ -30,6 +30,10 @@
         <activity
             android:name=".screens.dashboard.DashboardActivity"
             android:exported="false" />
+        
+        <activity
+            android:name=".screens.cart.CartActivity"
+            android:exported="false" />
 
     </application>
 

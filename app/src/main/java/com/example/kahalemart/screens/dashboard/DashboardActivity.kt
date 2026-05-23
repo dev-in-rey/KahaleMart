@@ -1,280 +1,171 @@
 package com.example.kahalemart.screens.dashboard
 
-import android.app.AlertDialog
+import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
-import android.widget.ListView
+import android.text.Editable
+import android.text.TextWatcher
+import android.widget.EditText
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.kahalemart.R
+import com.example.kahalemart.data.models.Category
 import com.example.kahalemart.data.models.Product
+import com.example.kahalemart.screens.cart.CartActivity
 import com.example.kahalemart.utils.showToast
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
 /**
- * Dashboard Activity - View Layer with Dialog, Click, and Long-Click functionality
+ * Dashboard Activity - View Layer (Home Screen)
  * Location: app/src/main/java/com/example/kahalemart/screens/dashboard/DashboardActivity.kt
- * 
- * This class is part of the VIEW layer in MVP architecture.
- * 
- * VIEW LAYER RESPONSIBILITIES:
- * - Display UI elements (ListView, Buttons, Dialogs)
- * - Capture user interactions (clicks, long clicks)
- * - Forward user actions to Presenter
- * - Update UI based on Presenter's instructions
- * - Show dialogs when instructed by Presenter
- * 
- * NO BUSINESS LOGIC HERE!
- * All business logic is handled by the Presenter.
+ *
+ * VIEW LAYER in MVP architecture.
+ * Responsibilities:
+ * - Render the home screen (search, categories, promo banner, product grid, bottom nav)
+ * - Capture user interactions and forward them to the Presenter
+ * - Update UI based on Presenter instructions (no business logic here)
+ *
+ * Category filtering flow:
+ *   User taps category → onCategorySelected(id) → Presenter filters → showFilteredProducts()
+ *   → productGridAdapter.updateProducts() → RecyclerView refreshes
  */
-class DashboardActivity : AppCompatActivity(), 
-    DashboardContract.View,
-    ProductListAdapter.OnProductItemClickListener {
-    
-    // Presenter instance - handles business logic
+class DashboardActivity : AppCompatActivity(), DashboardContract.View {
+
     var presenter: DashboardPresenter? = null
-    
-    // UI Components
-    var listviewProducts: ListView? = null
-    var buttonAddProduct: Button? = null
-    var productAdapter: ProductListAdapter? = null
-    
-    /**
-     * Called when the Activity is created
-     * VIEW LAYER: Initialize UI components and Presenter
-     */
+
+    // UI components
+    var edittextSearch: EditText? = null
+    var recyclerviewCategories: RecyclerView? = null
+    var recyclerviewProducts: RecyclerView? = null
+    var bottomNavigation: BottomNavigationView? = null
+
+    // Adapters
+    var categoryAdapter: CategoryAdapter? = null
+    var productGridAdapter: ProductGridAdapter? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_dashboard)
-        
-        // Initialize views
-        listviewProducts = findViewById(R.id.listviewProducts)
-        buttonAddProduct = findViewById(R.id.buttonAddProduct)
-        
-        // Initialize Presenter (passing this Activity as the View)
+
         presenter = DashboardPresenter(this)
-        
-        // Set up Add Product button click listener
-        buttonAddProduct?.setOnClickListener {
-            // Forward click event to Presenter
-            presenter?.onAddProductClicked()
-        }
-        
-        // Load products from Presenter
-        presenter?.loadProducts()
+
+        setupViews()
+        setupSearch()
+        setupBottomNavigation()
+
+        presenter?.loadData()
     }
-    
+
+    // -------------------------------------------------------------------------
+    // Setup helpers
+    // -------------------------------------------------------------------------
+
+    fun setupViews() {
+        edittextSearch = findViewById(R.id.edittextSearch)
+        recyclerviewCategories = findViewById(R.id.recyclerviewCategories)
+        recyclerviewProducts = findViewById(R.id.recyclerviewProducts)
+        bottomNavigation = findViewById(R.id.bottomNavigation)
+
+        // Horizontal linear layout for categories
+        recyclerviewCategories?.layoutManager = LinearLayoutManager(
+            this, LinearLayoutManager.HORIZONTAL, false
+        )
+
+        // 2-column grid for products
+        recyclerviewProducts?.layoutManager = GridLayoutManager(this, 2)
+    }
+
+    fun setupSearch() {
+        edittextSearch?.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                presenter?.onSearchInput(s.toString())
+            }
+        })
+    }
+
+    fun setupBottomNavigation() {
+        bottomNavigation?.setOnItemSelectedListener { item ->
+            presenter?.onNavigationItemSelected(item.itemId)
+            true
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // DashboardContract.View implementation
+    // -------------------------------------------------------------------------
+
     /**
-     * VIEW LAYER METHOD
-     * Display products in the ListView (initial load)
-     * Called by Presenter when data is ready
-     * 
-     * @param products List of products to display
+     * VIEW LAYER: Populate the horizontal category RecyclerView.
+     * Called once on initial load.
+     */
+    override fun displayCategories(categories: List<Category>) {
+        categoryAdapter = CategoryAdapter(categories) { category ->
+            // Forward the category id to the Presenter for filter logic
+            presenter?.onCategorySelected(category.id)
+        }
+        recyclerviewCategories?.adapter = categoryAdapter
+    }
+
+    /**
+     * VIEW LAYER: Populate the product grid on initial load.
+     * Creates the adapter the first time; subsequent updates go through
+     * showFilteredProducts() to keep the two paths distinct.
      */
     override fun displayProducts(products: List<Product>) {
-        // Create adapter with products and set click listener
-        productAdapter = ProductListAdapter(this, products, this)
-        
-        // Set adapter to ListView
-        listviewProducts?.adapter = productAdapter
-    }
-    
-    /**
-     * VIEW LAYER METHOD
-     * Update the ListView with new data (after add/remove)
-     * Called by Presenter when the list changes
-     * 
-     * @param products Updated list of products
-     */
-    override fun updateProductList(products: List<Product>) {
-        // Update adapter with new data
-        productAdapter?.updateProducts(products)
-    }
-    
-    /**
-     * VIEW LAYER METHOD
-     * Show a toast message when a product is clicked (normal click)
-     * Uses REUSABLE EXTENSION from KotlinExtensions.kt
-     * Called by Presenter
-     * 
-     * @param productName The message to display
-     */
-    override fun showProductClickMessage(productName: String) {
-        // Using reusable Toast extension function
-        showToast(productName)
-    }
-    
-    /**
-     * VIEW LAYER METHOD
-     * Show a toast message when a product is long-clicked
-     * Uses REUSABLE EXTENSION from KotlinExtensions.kt
-     * Called by Presenter
-     * 
-     * @param productName The message to display
-     */
-    override fun showProductLongClickMessage(productName: String) {
-        // Using reusable Toast extension function
-        showToast(productName)
-    }
-    
-    /**
-     * VIEW LAYER METHOD
-     * Show a toast message when a product is added
-     * Uses REUSABLE EXTENSION from KotlinExtensions.kt
-     * Called by Presenter
-     * 
-     * @param productName The message to display
-     */
-    override fun showProductAddedMessage(productName: String) {
-        // Using reusable Toast extension function
-        showToast(productName)
-    }
-    
-    /**
-     * VIEW LAYER METHOD
-     * Show a toast message when a product is removed
-     * Uses REUSABLE EXTENSION from KotlinExtensions.kt
-     * Called by Presenter
-     * 
-     * @param productName The message to display
-     */
-    override fun showProductRemovedMessage(productName: String) {
-        // Using reusable Toast extension function
-        showToast(productName)
-    }
-    
-    /**
-     * VIEW LAYER METHOD
-     * Show confirmation dialog before removing a product
-     * Called by Presenter when user clicks remove button
-     * 
-     * DIALOG STRUCTURE:
-     * - Title: "Remove Item"
-     * - Message: "Are you sure you want to remove this item?"
-     * - Positive Button: "Yes" → confirms removal
-     * - Negative Button: "No" → cancels removal
-     * 
-     * @param product The product to potentially remove
-     * @param position The position of the product in the list
-     */
-    override fun showRemoveConfirmationDialog(product: Product, position: Int) {
-        // Create AlertDialog using Builder pattern
-        AlertDialog.Builder(this)
-            .setTitle("Remove Item")
-            .setMessage("Are you sure you want to remove this item?")
-            .setPositiveButton("REMOVE") { dialog, _ ->
-                // User confirmed removal
-                // Forward confirmation to Presenter for business logic
-                presenter?.onRemoveProductConfirmed(product, position)
-                dialog.dismiss()
+        productGridAdapter = ProductGridAdapter(
+            products,
+            onProductClick = { product, position ->
+                presenter?.onProductClicked(product, position)
+            },
+            onAddToCartClick = { product, position ->
+                presenter?.onAddToCartClicked(product, position)
             }
-            .setNegativeButton("CANCEL") { dialog, _ ->
-                // User cancelled removal
-                // Just close the dialog, no action needed
-                dialog.dismiss()
-            }
-            .setCancelable(true) // Allow dismissing by clicking outside
-            .show()
+        )
+        recyclerviewProducts?.adapter = productGridAdapter
     }
-    
+
     /**
-     * ADAPTER CALLBACK METHOD
-     * Called when a product item in the ListView is clicked (NORMAL CLICK)
-     * Forwards the click event to the Presenter
-     * 
-     * @param product The product that was clicked
-     * @param position The position in the list
+     * VIEW LAYER: Update the product grid with a filtered list.
+     * Called by the Presenter after every category or search change.
+     * Uses DiffUtil-friendly updateProducts() on the adapter for smooth updates.
      */
-    override fun onProductItemClick(product: Product, position: Int) {
-        // Forward the click event to Presenter (business logic layer)
-        presenter?.onProductItemClicked(product, position)
+    override fun showFilteredProducts(products: List<Product>) {
+        productGridAdapter?.updateProducts(products)
     }
-    
+
     /**
-     * ADAPTER CALLBACK METHOD
-     * Called when a product item in the ListView is long-clicked (LONG CLICK)
-     * Forwards the long-click event to the Presenter
-     * 
-     * @param product The product that was long-clicked
-     * @param position The position in the list
-     * @return true to consume the event
+     * VIEW LAYER: Reflect the active category selection in the category row.
+     * Delegates the visual change to the adapter so the Activity stays UI-only.
+     *
+     * @param selectedCategoryId The id of the active filter, or null to clear all
      */
-    override fun onProductItemLongClick(product: Product, position: Int): Boolean {
-        // Forward the long-click event to Presenter (business logic layer)
-        presenter?.onProductItemLongClicked(product, position)
-        return true // Consume the event
+    override fun updateSelectedCategoryUi(selectedCategoryId: String?) {
+        categoryAdapter?.setSelectedCategory(selectedCategoryId)
     }
-    
-    /**
-     * ADAPTER CALLBACK METHOD
-     * Called when the remove button in a list item is clicked
-     * Forwards the remove action to the Presenter
-     * Presenter will decide to show confirmation dialog
-     * 
-     * @param product The product to remove
-     * @param position The position in the list
-     */
-    override fun onProductRemoveClick(product: Product, position: Int) {
-        // Forward the remove action to Presenter (business logic layer)
-        // Presenter will show confirmation dialog
-        presenter?.onRemoveProductClicked(product, position)
-    }
-    
-    /**
-     * VIEW LAYER METHOD
-     * Show custom dialog with input fields for adding a product
-     * Called by Presenter when user clicks "Add New Product" button
-     * 
-     * DIALOG STRUCTURE:
-     * - Custom layout: dialog_add_product.xml
-     * - Input fields: Product Name and Product Price
-     * - Positive Button: "ADD" → validates and adds product
-     * - Negative Button: "CANCEL" → closes dialog
-     * 
-     * This method:
-     * 1. Inflates the custom dialog layout
-     * 2. Gets references to EditText fields
-     * 3. Creates AlertDialog with custom view
-     * 4. Extracts user input when "ADD" is clicked
-     * 5. Forwards input to Presenter for validation and processing
-     */
-    override fun showAddProductDialog() {
-        // Inflate the custom dialog layout
-        val dialogView = layoutInflater.inflate(R.layout.dialog_add_product, null)
-        
-        // Get references to EditText fields from the custom layout
-        val edittextProductName = dialogView.findViewById<android.widget.EditText>(R.id.edittextProductName)
-        val edittextProductPrice = dialogView.findViewById<android.widget.EditText>(R.id.edittextProductPrice)
-        
-        // Create AlertDialog with custom view
-        AlertDialog.Builder(this).setView(dialogView)
-            .setPositiveButton("ADD") { dialog, _ ->
-                // User clicked "ADD" button
-                // Extract text from EditText fields
-                val productName = edittextProductName?.text.toString()
-                val productPrice = edittextProductPrice?.text.toString()
-                
-                // Forward input to Presenter for validation and processing
-                presenter?.onAddProductConfirmed(productName, productPrice)
-                
-                dialog.dismiss()
-            }
-            .setNegativeButton("CANCEL") { dialog, _ ->
-                // User clicked "CANCEL" button
-                // Just close the dialog, no action needed
-                dialog.dismiss()
-            }
-            .setCancelable(true).show()
-    }
-    
-    /**
-     * VIEW LAYER METHOD
-     * Show error message for invalid input
-     * Uses REUSABLE EXTENSION from KotlinExtensions.kt
-     * Called by Presenter when validation fails
-     * 
-     * @param message The error message to display
-     */
-    override fun showErrorMessage(message: String) {
-        // Using reusable Toast extension function
+
+    override fun showProductClickMessage(message: String) {
         showToast(message)
+    }
+
+    override fun showAddToCartMessage(message: String) {
+        showToast(message)
+    }
+
+    override fun showNavigationMessage(message: String) {
+        showToast(message)
+    }
+
+    override fun showMessage(message: String) {
+        showToast(message)
+    }
+
+    /**
+     * VIEW LAYER: Navigate to the Cart screen via Intent.
+     */
+    override fun navigateToCart() {
+        startActivity(Intent(this, CartActivity::class.java))
     }
 }

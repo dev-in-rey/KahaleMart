@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Circular green button for quantity +/- controls -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="#A5D6A7"/>
+    <size
+        android:width="30dp"
+        android:height="30dp"/>
+</shape>

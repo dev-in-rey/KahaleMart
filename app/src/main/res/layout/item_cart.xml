@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cart Item Layout for RecyclerView -->
+<!-- Location: app/src/main/res/layout/item_cart.xml -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:background="@drawable/bg_cart_item_card"
+    android:padding="12dp"
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
+    android:layout_marginBottom="10dp"
+    android:gravity="center_vertical">
+
+    <!-- Product Image Placeholder -->
+    <ImageView
+        android:id="@+id/imageviewCartProduct"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:scaleType="centerCrop"
+        android:background="@drawable/bg_cart_image_placeholder"
+        android:contentDescription="Product image"/>
+
+    <!-- Product Info + Quantity Section -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="8dp">
+
+        <!-- Product Name -->
+        <TextView
+            android:id="@+id/textviewCartProductName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Product Name"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:maxLines="1"
+            android:ellipsize="end"/>
+
+        <!-- Product Price -->
+        <TextView
+            android:id="@+id/textviewCartProductPrice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="$0.00"
+            android:textSize="14sp"
+            android:textColor="#2E7D32"
+            android:layout_marginTop="2dp"/>
+
+        <!-- Quantity Controls Row -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="8dp">
+
+            <!-- Minus Button -->
+            <TextView
+                android:id="@+id/buttonQuantityMinus"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:text="−"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#333333"
+                android:gravity="center"
+                android:background="@drawable/bg_quantity_button"/>
+
+            <!-- Quantity Text -->
+            <TextView
+                android:id="@+id/textviewQuantity"
+                android:layout_width="36dp"
+                android:layout_height="wrap_content"
+                android:text="1"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="#333333"
+                android:gravity="center"/>
+
+            <!-- Plus Button -->
+            <TextView
+                android:id="@+id/buttonQuantityPlus"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:text="+"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#333333"
+                android:gravity="center"
+                android:background="@drawable/bg_quantity_button"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Delete/Trash Button -->
+    <ImageView
+        android:id="@+id/buttonDeleteItem"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:src="@android:drawable/ic_menu_delete"
+        android:contentDescription="Remove item"
+        android:tint="#D32F2F"
+        android:layout_gravity="top"/>
+
+</LinearLayout>

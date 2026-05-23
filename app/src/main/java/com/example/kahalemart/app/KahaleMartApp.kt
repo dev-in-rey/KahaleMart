@@ -5,8 +5,7 @@ import android.util.Log
 import com.example.kahalemart.data.models.Product
 
 class KahaleMartApp : Application() {
-    
-    // Simple state variables
+
     private var loggedInUsername = ""
     private var shoppingCart = mutableListOf<Product>()
     
@@ -14,8 +13,7 @@ class KahaleMartApp : Application() {
         super.onCreate()
         Log.e("KahaleMartApp", "KahaleMartApp:onCreate() is called")
     }
-    
-    // User state methods
+
     fun getLoggedInUsername() = this.loggedInUsername
     
     fun setLoggedInUsername(username: String) {
@@ -28,8 +26,7 @@ class KahaleMartApp : Application() {
         this.loggedInUsername = ""
         this.shoppingCart.clear()
     }
-    
-    // Shopping cart methods
+
     fun getShoppingCart() = this.shoppingCart
     
     fun addToCart(product: Product) {
