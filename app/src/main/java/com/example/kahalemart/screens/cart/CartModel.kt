@@ -79,7 +79,7 @@ class CartModel {
     fun checkout(): Order {
         val itemCount = getTotalItemCount()
         val total = getTotal()
-        val formattedTotal = "$" + String.format("%.2f", total)
+        val formattedTotal = "₱" + String.format("%.2f", total)
 
         // Place the order in OrderRepository
         val newOrder = OrderRepository.placeOrder(itemCount, formattedTotal)

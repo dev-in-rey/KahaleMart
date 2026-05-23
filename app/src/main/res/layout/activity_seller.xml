@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Seller Screen Layout -->
+<!-- Seller Screen Layout with Image Upload -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFF8E1">
 
-    <!-- Scrollable Content -->
     <ScrollView
         android:id="@+id/scrollviewContent"
         android:layout_width="0dp"
@@ -50,7 +49,6 @@
                 android:padding="18dp"
                 android:layout_marginBottom="20dp">
 
-                <!-- Form Title -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -59,6 +57,47 @@
                     android:textStyle="bold"
                     android:textColor="#333333"
                     android:layout_marginBottom="14dp"/>
+
+                <!-- Image Upload Area -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal"
+                    android:layout_marginBottom="14dp">
+
+                    <!-- Image Preview / Tap to Upload -->
+                    <ImageView
+                        android:id="@+id/imageviewProductPreview"
+                        android:layout_width="120dp"
+                        android:layout_height="120dp"
+                        android:scaleType="centerCrop"
+                        android:background="@drawable/bg_seller_input"
+                        android:src="@android:drawable/ic_menu_gallery"
+                        android:padding="30dp"
+                        android:contentDescription="Tap to upload image"
+                        android:tint="#AAAAAA"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Tap to upload image"
+                        android:textSize="12sp"
+                        android:textColor="#999999"
+                        android:layout_marginTop="6dp"/>
+
+                    <!-- Clear Image Button (hidden by default) -->
+                    <TextView
+                        android:id="@+id/buttonClearImage"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Remove Image"
+                        android:textSize="12sp"
+                        android:textColor="#D32F2F"
+                        android:layout_marginTop="4dp"
+                        android:visibility="gone"/>
+
+                </LinearLayout>
 
                 <!-- Product Name Input -->
                 <LinearLayout
@@ -108,7 +147,7 @@
                     <TextView
                         android:layout_width="20dp"
                         android:layout_height="wrap_content"
-                        android:text="$"
+                        android:text="₱"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         android:textColor="#999999"
@@ -187,7 +226,6 @@
                 android:textColor="#333333"
                 android:layout_marginBottom="10dp"/>
 
-            <!-- Inventory RecyclerView -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerviewInventory"
                 android:layout_width="match_parent"
@@ -198,7 +236,6 @@
 
     </ScrollView>
 
-    <!-- Sticky Bottom Navigation -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigation"
         android:layout_width="0dp"

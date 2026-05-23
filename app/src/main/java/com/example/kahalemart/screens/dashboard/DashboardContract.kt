@@ -1,6 +1,5 @@
 package com.example.kahalemart.screens.dashboard
 
-import com.example.kahalemart.data.models.Category
 import com.example.kahalemart.data.models.Product
 import com.example.kahalemart.utils.NavDestination
 
@@ -11,10 +10,8 @@ import com.example.kahalemart.utils.NavDestination
 interface DashboardContract {
 
     interface View {
-        fun displayCategories(categories: List<Category>)
         fun displayProducts(products: List<Product>)
         fun showFilteredProducts(products: List<Product>)
-        fun updateSelectedCategoryUi(selectedCategoryId: String?)
         fun showProductClickMessage(message: String)
         fun showAddToCartMessage(message: String)
         fun showMessage(message: String)
@@ -25,7 +22,6 @@ interface DashboardContract {
         fun loadData()
         fun refreshProducts()
         fun onSearchInput(query: String)
-        fun onCategorySelected(categoryId: String)
         fun onProductClicked(product: Product, position: Int)
         fun onAddToCartClicked(product: Product, position: Int)
         fun onNavigationItemSelected(destination: NavDestination)

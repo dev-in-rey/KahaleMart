@@ -24,7 +24,7 @@ class ProfilePresenter(val view: ProfileContract.View) : ProfileContract.Present
 
         val ordersCount = model.getOrdersCount().toString()
         val favoritesCount = model.getFavoritesCount().toString()
-        val totalSpent = "$" + String.format("%.0f", model.getTotalSpent())
+        val totalSpent = "₱" + String.format("%.0f", model.getTotalSpent())
         view.showStats(ordersCount, favoritesCount, totalSpent)
     }
 

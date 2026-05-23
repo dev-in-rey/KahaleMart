@@ -80,11 +80,14 @@ class OrderActivity : AppCompatActivity(), OrderContract.View, NavigableView {
     }
 
     /**
-     * Re-sync the active tab when this Activity comes back to the foreground.
+     * Re-sync the active tab and reload order data when this Activity
+     * comes back to the foreground. This ensures newly placed orders
+     * (from checkout) are visible immediately.
      */
     override fun onResume() {
         super.onResume()
         BottomNavHelper.syncActiveTab(bottomNavigation, R.id.nav_orders)
+        presenter?.loadOrders()
     }
 
     // -------------------------------------------------------------------------

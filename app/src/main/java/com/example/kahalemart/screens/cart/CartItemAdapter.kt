@@ -1,11 +1,13 @@
 package com.example.kahalemart.screens.cart
 
+import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import coil.load
 import com.example.kahalemart.R
 import com.example.kahalemart.data.models.CartItem
 
@@ -13,14 +15,7 @@ import com.example.kahalemart.data.models.CartItem
  * Cart Item RecyclerView Adapter
  * Location: app/src/main/java/com/example/kahalemart/screens/cart/CartItemAdapter.kt
  *
- * VIEW LAYER component.
- * Renders each cart item card with:
- * - Product image placeholder
- * - Product name and price
- * - Quantity controls (minus, count, plus)
- * - Delete button
- *
- * Delegates all user actions to the Activity via lambdas.
+ * Uses Coil to load product images from URI.
  */
 class CartItemAdapter(
     var cartItems: List<CartItem>,
@@ -29,9 +24,6 @@ class CartItemAdapter(
     val onDeleteClick: (Int) -> Unit
 ) : RecyclerView.Adapter<CartItemAdapter.CartViewHolder>() {
 
-    /**
-     * ViewHolder caches view references for efficient recycling.
-     */
     class CartViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val imageviewCartProduct: ImageView = view.findViewById(R.id.imageviewCartProduct)
         val textviewCartProductName: TextView = view.findViewById(R.id.textviewCartProductName)
@@ -51,22 +43,30 @@ class CartItemAdapter(
     override fun onBindViewHolder(holder: CartViewHolder, position: Int) {
         val cartItem = cartItems[position]
 
-        // Bind product data
         holder.textviewCartProductName.text = cartItem.product.name
         holder.textviewCartProductPrice.text = cartItem.product.price
         holder.textviewQuantity.text = cartItem.quantity.toString()
 
-        // Quantity minus button
+        // Load product image using Coil
+        if (cartItem.product.imageUri.isNotEmpty()) {
+            holder.imageviewCartProduct.load(Uri.parse(cartItem.product.imageUri)) {
+                crossfade(true)
+                placeholder(R.drawable.bg_cart_image_placeholder)
+                error(R.drawable.bg_cart_image_placeholder)
+            }
+        } else {
+            holder.imageviewCartProduct.setImageResource(0)
+            holder.imageviewCartProduct.setBackgroundResource(R.drawable.bg_cart_image_placeholder)
+        }
+
         holder.buttonQuantityMinus.setOnClickListener {
             onDecreaseClick(holder.adapterPosition)
         }
 
-        // Quantity plus button
         holder.buttonQuantityPlus.setOnClickListener {
             onIncreaseClick(holder.adapterPosition)
         }
 
-        // Delete button
         holder.buttonDeleteItem.setOnClickListener {
             onDeleteClick(holder.adapterPosition)
         }
@@ -74,11 +74,6 @@ class CartItemAdapter(
 
     override fun getItemCount(): Int = cartItems.size
 
-    /**
-     * Update the adapter data and refresh the RecyclerView.
-     *
-     * @param newItems Updated list of cart items
-     */
     fun updateItems(newItems: List<CartItem>) {
         cartItems = newItems
         notifyDataSetChanged()

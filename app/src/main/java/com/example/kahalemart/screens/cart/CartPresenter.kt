@@ -4,14 +4,6 @@ import com.example.kahalemart.utils.NavDestination
 import com.example.kahalemart.utils.NavigableView
 import com.example.kahalemart.utils.NavigationPresenterHelper
 
-/**
- * Cart Presenter - Business Logic Layer
- * Location: app/src/main/java/com/example/kahalemart/screens/cart/CartPresenter.kt
- *
- * PRESENTER LAYER in MVP architecture.
- * Uses NavigationPresenterHelper for centralized navigation logic.
- * No Android framework dependencies.
- */
 class CartPresenter(val view: CartContract.View) : CartContract.Presenter {
 
     val model = CartModel()
@@ -41,13 +33,6 @@ class CartPresenter(val view: CartContract.View) : CartContract.Presenter {
         checkEmptyAndRefresh()
     }
 
-    /**
-     * Checkout flow:
-     * 1. Validate cart is not empty
-     * 2. Create order via Model (clears cart internally)
-     * 3. Show success message
-     * 4. Navigate to Orders (special method that finishes Cart)
-     */
     override fun onCheckoutClicked() {
         if (model.isCartEmpty()) {
             view.showMessage("Your cart is empty")
@@ -59,10 +44,6 @@ class CartPresenter(val view: CartContract.View) : CartContract.Presenter {
         view.navigateToOrdersAfterCheckout()
     }
 
-    /**
-     * Handle bottom navigation selection.
-     * Delegates to NavigationPresenterHelper for DRY logic.
-     */
     override fun onNavigationItemSelected(destination: NavDestination) {
         NavigationPresenterHelper.handleNavigation(
             view = view as NavigableView,
@@ -70,10 +51,6 @@ class CartPresenter(val view: CartContract.View) : CartContract.Presenter {
             currentScreen = NavDestination.CART
         )
     }
-
-    // -------------------------------------------------------------------------
-    // Private helpers
-    // -------------------------------------------------------------------------
 
     fun refreshCartDisplay() {
         val items = model.getCartItems()
@@ -96,9 +73,9 @@ class CartPresenter(val view: CartContract.View) : CartContract.Presenter {
         val deliveryFee = model.deliveryFee
         val total = model.getTotal()
 
-        val formattedSubtotal = "$" + String.format("%.2f", subtotal)
-        val formattedDelivery = "$" + String.format("%.2f", deliveryFee)
-        val formattedTotal = "$" + String.format("%.2f", total)
+        val formattedSubtotal = "₱" + String.format("%.2f", subtotal)
+        val formattedDelivery = "₱" + String.format("%.2f", deliveryFee)
+        val formattedTotal = "₱" + String.format("%.2f", total)
 
         view.updateOrderSummary(
             subtotal = formattedSubtotal,

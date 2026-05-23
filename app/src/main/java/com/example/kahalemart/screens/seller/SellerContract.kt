@@ -10,27 +10,32 @@ import com.example.kahalemart.utils.NavDestination
 interface SellerContract {
 
     interface View {
-        // Display the current inventory list
         fun showInventory(products: List<Product>)
-
-        // Clear all input fields after successful addition
         fun clearInputFields()
-
-        // Show a toast message
         fun showMessage(message: String)
-
-        // Navigate via bottom nav
         fun navigateTo(destination: NavDestination)
+
+        // Image handling - View manages the Android gallery picker
+        fun openImagePicker()
+        fun showImagePreview(uri: String)
+        fun clearImagePreview()
     }
 
     interface Presenter {
-        // Load current inventory on screen creation
         fun loadInventory()
 
-        // Handle "Add Product" button click with form data
-        fun onAddProductClicked(name: String, price: String, quantity: String)
+        // Accepts imageUri as a String (View passes it after gallery selection)
+        fun onAddProductClicked(name: String, price: String, quantity: String, imageUri: String)
 
-        // Handle bottom navigation item selection
+        // Called by View when user selects an image from gallery
+        fun onImageSelected(uri: String)
+
+        // Called by View when user taps "Remove Image"
+        fun onClearImageClicked()
+
+        // Called by View when user taps the image placeholder
+        fun onImagePlaceholderClicked()
+
         fun onNavigationItemSelected(destination: NavDestination)
     }
 }

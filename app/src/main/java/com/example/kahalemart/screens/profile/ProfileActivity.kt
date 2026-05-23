@@ -95,11 +95,13 @@ class ProfileActivity : AppCompatActivity(), ProfileContract.View, NavigableView
     }
 
     /**
-     * Re-sync the active tab when this Activity comes back to the foreground.
+     * Re-sync the active tab and reload profile data when this Activity
+     * comes back to the foreground. Stats (orders count, spent) may have changed.
      */
     override fun onResume() {
         super.onResume()
         BottomNavHelper.syncActiveTab(bottomNavigation, R.id.nav_profile)
+        presenter?.loadProfile()
     }
 
     // -------------------------------------------------------------------------

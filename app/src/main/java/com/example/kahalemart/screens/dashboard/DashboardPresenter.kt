@@ -11,30 +11,20 @@ import com.example.kahalemart.utils.NavigationPresenterHelper
  * Location: app/src/main/java/com/example/kahalemart/screens/dashboard/DashboardPresenter.kt
  *
  * Reads products from ProductRepository (single source of truth).
- * When the user returns from the Seller screen, refreshProducts() is called
- * from onResume to pick up any newly added products.
+ * Supports search filtering only (categories removed).
  */
 class DashboardPresenter(val view: DashboardContract.View) : DashboardContract.Presenter {
 
     val model = DashboardModel()
 
     var allProducts: List<Product> = emptyList()
-    var activeCategoryId: String? = null
     var currentSearchQuery: String = ""
 
     override fun loadData() {
-        val categories = model.getCategories()
-        view.displayCategories(categories)
-
         allProducts = model.getProducts()
         view.displayProducts(allProducts)
-        view.updateSelectedCategoryUi(null)
     }
 
-    /**
-     * Refresh products from the repository.
-     * Called from Activity's onResume to pick up products added by the Seller.
-     */
     override fun refreshProducts() {
         allProducts = model.getProducts()
         applyFilters()
@@ -42,12 +32,6 @@ class DashboardPresenter(val view: DashboardContract.View) : DashboardContract.P
 
     override fun onSearchInput(query: String) {
         currentSearchQuery = query
-        applyFilters()
-    }
-
-    override fun onCategorySelected(categoryId: String) {
-        activeCategoryId = if (activeCategoryId == categoryId) null else categoryId
-        view.updateSelectedCategoryUi(activeCategoryId)
         applyFilters()
     }
 
@@ -69,7 +53,11 @@ class DashboardPresenter(val view: DashboardContract.View) : DashboardContract.P
     }
 
     fun applyFilters() {
-        val result = model.filterBySearch(currentSearchQuery, allProducts, activeCategoryId)
-        view.showFilteredProducts(result)
+        val filtered = if (currentSearchQuery.isBlank()) {
+            allProducts
+        } else {
+            allProducts.filter { it.name.contains(currentSearchQuery, ignoreCase = true) }
+        }
+        view.showFilteredProducts(filtered)
     }
 }
