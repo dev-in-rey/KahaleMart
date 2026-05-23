@@ -6,13 +6,11 @@ interface SettingsContract {
         fun navigateToLogin()
         fun closeScreen()
         fun navigateTo(destination: NavDestination)
-        fun applyDarkMode(enabled: Boolean)
-        fun restoreSwitchStates(darkModeEnabled: Boolean, notificationsEnabled: Boolean)
+        fun restoreSwitchStates(notificationsEnabled: Boolean)
     }
     interface Presenter {
         fun loadPreferences()
         fun onNotificationsToggled(enabled: Boolean)
-        fun onDarkModeToggled(enabled: Boolean)
         fun onLanguageClicked()
         fun onLogoutClicked()
         fun onBackClicked()

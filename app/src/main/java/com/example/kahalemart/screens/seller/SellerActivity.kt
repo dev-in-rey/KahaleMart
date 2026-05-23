@@ -2,6 +2,8 @@ package com.example.kahalemart.screens.seller
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.widget.ArrayAdapter
+import android.widget.AutoCompleteTextView
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
@@ -25,11 +27,12 @@ class SellerActivity : AppCompatActivity(), SellerContract.View, NavigableView {
     var buttonClearImage: TextView? = null
     var edittextProductName: EditText? = null
     var edittextProductPrice: EditText? = null
-    var edittextProductQuantity: EditText? = null
+    var autoCompleteProductUnit: AutoCompleteTextView? = null
     var buttonAddProduct: Button? = null
     var recyclerviewInventory: RecyclerView? = null
     var bottomNavigation: BottomNavigationView? = null
     var inventoryAdapter: SellerInventoryAdapter? = null
+    val unitOptions = listOf("per pack", "per lb", "each", "dozen", "1 gallon", "1 liter", "per box", "per bag", "6-pack", "per loaf")
     val imagePickerLauncher = registerForActivityResult(
         ActivityResultContracts.PickVisualMedia()
     ) { uri: Uri? ->
@@ -59,7 +62,7 @@ class SellerActivity : AppCompatActivity(), SellerContract.View, NavigableView {
         buttonClearImage = findViewById(R.id.buttonClearImage)
         edittextProductName = findViewById(R.id.edittextProductName)
         edittextProductPrice = findViewById(R.id.edittextProductPrice)
-        edittextProductQuantity = findViewById(R.id.edittextProductQuantity)
+        autoCompleteProductUnit = findViewById(R.id.autoCompleteProductUnit)
         buttonAddProduct = findViewById(R.id.buttonAddProduct)
         recyclerviewInventory = findViewById(R.id.recyclerviewInventory)
         bottomNavigation = findViewById(R.id.bottomNavigation)
@@ -68,6 +71,11 @@ class SellerActivity : AppCompatActivity(), SellerContract.View, NavigableView {
             android.graphics.Color.parseColor("#AAAAAA"),
             android.graphics.PorterDuff.Mode.SRC_IN
         )
+        val unitAdapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, unitOptions)
+        autoCompleteProductUnit?.setAdapter(unitAdapter)
+        autoCompleteProductUnit?.setOnClickListener {
+            autoCompleteProductUnit?.showDropDown()
+        }
     }
     fun setupListeners() {
         imageviewProductPreview?.setOnClickListener {
@@ -80,7 +88,7 @@ class SellerActivity : AppCompatActivity(), SellerContract.View, NavigableView {
             presenter?.onAddProductClicked(
                 edittextProductName?.text.toString(),
                 edittextProductPrice?.text.toString(),
-                edittextProductQuantity?.text.toString(),
+                autoCompleteProductUnit?.text.toString(),
                 presenter?.selectedImageUri ?: ""
             )
         }
@@ -104,7 +112,7 @@ class SellerActivity : AppCompatActivity(), SellerContract.View, NavigableView {
     override fun clearInputFields() {
         edittextProductName?.text?.clear()
         edittextProductPrice?.text?.clear()
-        edittextProductQuantity?.text?.clear()
+        autoCompleteProductUnit?.text?.clear()
         edittextProductName?.requestFocus()
     }
     override fun openImagePicker() {
@@ -120,7 +128,6 @@ class SellerActivity : AppCompatActivity(), SellerContract.View, NavigableView {
         }
         buttonClearImage?.visibility = View.VISIBLE
     }
-W
     override fun clearImagePreview() {
         imageviewProductPreview?.setImageResource(android.R.drawable.ic_menu_gallery)
         imageviewProductPreview?.setPadding(80, 80, 80, 80)

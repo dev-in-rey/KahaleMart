@@ -13,7 +13,7 @@ interface SellerContract {
     }
     interface Presenter {
         fun loadInventory()
-        fun onAddProductClicked(name: String, price: String, quantity: String, imageUri: String)
+        fun onAddProductClicked(name: String, price: String, unit: String, imageUri: String)
         fun onImageSelected(uri: String)
         fun onClearImageClicked()
         fun onImagePlaceholderClicked()

@@ -3,7 +3,6 @@ import android.content.Context
 import android.content.SharedPreferences
 object PreferencesRepository {
     private const val PREFS_NAME = "kahalemart_prefs"
-    private const val KEY_DARK_MODE = "dark_mode_enabled"
     private const val KEY_NOTIFICATIONS = "notifications_enabled"
     private const val KEY_USER_EMAIL = "user_email"
     private const val KEY_USER_FULL_NAME = "user_full_name"
@@ -11,10 +10,6 @@ object PreferencesRepository {
     private var prefs: SharedPreferences? = null
     fun init(context: Context) {
         prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-    }
-    fun isDarkModeEnabled(): Boolean = prefs?.getBoolean(KEY_DARK_MODE, false) ?: false
-    fun setDarkModeEnabled(enabled: Boolean) {
-        prefs?.edit()?.putBoolean(KEY_DARK_MODE, enabled)?.apply()
     }
     fun isNotificationsEnabled(): Boolean = prefs?.getBoolean(KEY_NOTIFICATIONS, true) ?: true
     fun setNotificationsEnabled(enabled: Boolean) {

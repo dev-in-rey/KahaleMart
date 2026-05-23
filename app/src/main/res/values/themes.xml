@@ -1,22 +1,18 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Base application theme (Light Mode) -->
     <style name="Base.Theme.KahaleMart" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Primary brand color -->
+
         <item name="colorPrimary">@color/primaryGreen</item>
         <item name="colorPrimaryVariant">@color/primaryGreenDark</item>
         <item name="colorOnPrimary">@color/white</item>
 
-        <!-- Secondary color -->
         <item name="colorSecondary">@color/primaryGreen</item>
         <item name="colorOnSecondary">@color/white</item>
 
-        <!-- Background and surface -->
         <item name="android:colorBackground">@color/backgroundCream</item>
         <item name="colorSurface">@color/white</item>
         <item name="colorOnSurface">@color/textDark</item>
 
-        <!-- Status bar -->
         <item name="android:statusBarColor">@color/primaryGreen</item>
     </style>
 

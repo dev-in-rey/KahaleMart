@@ -104,44 +104,6 @@
                     android:layout_marginStart="14dp"
                     android:layout_marginEnd="14dp"/>
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:padding="14dp">
-                    <LinearLayout
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:gravity="center"
-                        android:background="@drawable/bg_settings_icon">
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:src="@android:drawable/ic_menu_day"
-                            android:contentDescription="Dark Mode"
-                            android:tint="#2E7D32"/>
-                    </LinearLayout>
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Dark Mode"
-                        android:textSize="15sp"
-                        android:textColor="#333333"
-                        android:layout_marginStart="12dp"/>
-                    <androidx.appcompat.widget.SwitchCompat
-                        android:id="@+id/switchDarkMode"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:checked="false"/>
-                </LinearLayout>
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="#F0F0F0"
-                    android:layout_marginStart="14dp"
-                    android:layout_marginEnd="14dp"/>
-                <LinearLayout
                     android:id="@+id/linearlayoutLanguage"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

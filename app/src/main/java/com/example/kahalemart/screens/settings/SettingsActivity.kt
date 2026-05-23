@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.widget.SwitchCompat
 import com.example.kahalemart.R
 import com.example.kahalemart.screens.login.LoginActivity
@@ -17,7 +16,6 @@ class SettingsActivity : AppCompatActivity(), SettingsContract.View, NavigableVi
     var presenter: SettingsPresenter? = null
     var linearlayoutBack: LinearLayout? = null
     var switchNotifications: SwitchCompat? = null
-    var switchDarkMode: SwitchCompat? = null
     var linearlayoutLanguage: LinearLayout? = null
     var buttonLogout: TextView? = null
     var bottomNavigation: BottomNavigationView? = null
@@ -37,7 +35,6 @@ class SettingsActivity : AppCompatActivity(), SettingsContract.View, NavigableVi
     fun setupViews() {
         linearlayoutBack = findViewById(R.id.linearlayoutBack)
         switchNotifications = findViewById(R.id.switchNotifications)
-        switchDarkMode = findViewById(R.id.switchDarkMode)
         linearlayoutLanguage = findViewById(R.id.linearlayoutLanguage)
         buttonLogout = findViewById(R.id.buttonLogout)
         bottomNavigation = findViewById(R.id.bottomNavigation)
@@ -48,9 +45,6 @@ class SettingsActivity : AppCompatActivity(), SettingsContract.View, NavigableVi
         }
         switchNotifications?.setOnCheckedChangeListener { _, isChecked ->
             presenter?.onNotificationsToggled(isChecked)
-        }
-        switchDarkMode?.setOnCheckedChangeListener { _, isChecked ->
-            presenter?.onDarkModeToggled(isChecked)
         }
         linearlayoutLanguage?.setOnClickListener {
             presenter?.onLanguageClicked()
@@ -70,15 +64,7 @@ class SettingsActivity : AppCompatActivity(), SettingsContract.View, NavigableVi
     override fun showMessage(message: String) {
         showToast(message)
     }
-    override fun applyDarkMode(enabled: Boolean) {
-        if (enabled) {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-        } else {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-        }
-    }
-    override fun restoreSwitchStates(darkModeEnabled: Boolean, notificationsEnabled: Boolean) {
-        switchDarkMode?.isChecked = darkModeEnabled
+    override fun restoreSwitchStates(notificationsEnabled: Boolean) {
         switchNotifications?.isChecked = notificationsEnabled
     }
     override fun navigateToLogin() {

@@ -21,7 +21,7 @@ class SellerPresenter(val view: SellerContract.View) : SellerContract.Presenter 
         selectedImageUri = ""
         view.clearImagePreview()
     }
-    override fun onAddProductClicked(name: String, price: String, quantity: String, imageUri: String) {
+    override fun onAddProductClicked(name: String, price: String, unit: String, imageUri: String) {
         if (name.trim().isEmpty()) {
             view.showMessage("Product name cannot be empty")
             return
@@ -35,21 +35,15 @@ class SellerPresenter(val view: SellerContract.View) : SellerContract.Presenter 
             view.showMessage("Please enter a valid price")
             return
         }
-        if (quantity.trim().isEmpty()) {
-            view.showMessage("Quantity cannot be empty")
-            return
-        }
-        val quantityValue = quantity.trim().toIntOrNull()
-        if (quantityValue == null || quantityValue <= 0) {
-            view.showMessage("Please enter a valid quantity")
+        if (unit.trim().isEmpty()) {
+            view.showMessage("Unit cannot be empty")
             return
         }
         val formattedPrice = "₱" + String.format("%.2f", priceValue)
-        val unitLabel = "x$quantityValue in stock"
         val product = Product(
             name = name.trim(),
             price = formattedPrice,
-            unit = unitLabel,
+            unit = unit.trim(),
             categoryId = "",
             imageUri = imageUri
         )

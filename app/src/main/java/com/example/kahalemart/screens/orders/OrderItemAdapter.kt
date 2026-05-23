@@ -2,7 +2,6 @@ package com.example.kahalemart.screens.orders
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.kahalemart.R
@@ -12,7 +11,6 @@ class OrderItemAdapter(
     val onViewDetailsClick: (Order, Int) -> Unit
 ) : RecyclerView.Adapter<OrderItemAdapter.OrderViewHolder>() {
     class OrderViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val imageviewOrderProduct: ImageView = view.findViewById(R.id.imageviewOrderProduct)
         val textviewOrderNumber: TextView = view.findViewById(R.id.textviewOrderNumber)
         val textviewOrderDate: TextView = view.findViewById(R.id.textviewOrderDate)
         val textviewOrderStatus: TextView = view.findViewById(R.id.textviewOrderStatus)

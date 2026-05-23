@@ -153,22 +153,23 @@
                     <ImageView
                         android:layout_width="20dp"
                         android:layout_height="20dp"
-                        android:src="@android:drawable/ic_menu_sort_by_size"
-                        android:contentDescription="Quantity"
+                        android:src="@android:drawable/ic_menu_compass"
+                        android:contentDescription="Unit"
                         android:tint="#999999"/>
-                    <EditText
-                        android:id="@+id/edittextProductQuantity"
+                    <AutoCompleteTextView
+                        android:id="@+id/autoCompleteProductUnit"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:hint="Quantity"
+                        android:hint="Unit (e.g., per pack)"
                         android:textColorHint="#AAAAAA"
                         android:textColor="#333333"
                         android:textSize="14sp"
-                        android:inputType="number"
+                        android:inputType="text"
                         android:background="@null"
                         android:paddingStart="10dp"
-                        android:singleLine="true"/>
+                        android:singleLine="true"
+                        android:completionThreshold="0"/>
                 </LinearLayout>
                 <Button
                     android:id="@+id/buttonAddProduct"
