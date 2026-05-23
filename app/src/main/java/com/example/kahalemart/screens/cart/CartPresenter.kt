@@ -1,28 +1,21 @@
 package com.example.kahalemart.screens.cart
 
-import com.example.kahalemart.R
+import com.example.kahalemart.utils.NavDestination
+import com.example.kahalemart.utils.NavigableView
+import com.example.kahalemart.utils.NavigationPresenterHelper
 
 /**
  * Cart Presenter - Business Logic Layer
  * Location: app/src/main/java/com/example/kahalemart/screens/cart/CartPresenter.kt
  *
  * PRESENTER LAYER in MVP architecture.
- * Handles all business logic for the cart screen:
- * - Determining empty vs populated state
- * - Calculating order totals
- * - Adjusting item quantities
- * - Removing items
- * - Navigation handling
+ * Uses NavigationPresenterHelper for centralized navigation logic.
+ * No Android framework dependencies.
  */
 class CartPresenter(val view: CartContract.View) : CartContract.Presenter {
 
     val model = CartModel()
 
-    /**
-     * Load cart data from the Model.
-     * Evaluates whether the cart is empty and shows the appropriate state.
-     * If populated, displays items and calculates the order summary.
-     */
     override fun loadCart() {
         if (model.isCartEmpty()) {
             view.showEmptyState()
@@ -32,37 +25,16 @@ class CartPresenter(val view: CartContract.View) : CartContract.Presenter {
         }
     }
 
-    /**
-     * Handle increase quantity button click.
-     * Increments the quantity of the item at the given position,
-     * then refreshes the entire cart display.
-     *
-     * @param position Index of the item in the cart list
-     */
     override fun onIncreaseQuantity(position: Int) {
         model.increaseQuantity(position)
         refreshCartDisplay()
     }
 
-    /**
-     * Handle decrease quantity button click.
-     * Decrements the quantity (removes item if it reaches 0).
-     * Checks if the cart becomes empty after the operation.
-     *
-     * @param position Index of the item in the cart list
-     */
     override fun onDecreaseQuantity(position: Int) {
         model.decreaseQuantity(position)
         checkEmptyAndRefresh()
     }
 
-    /**
-     * Handle delete/remove item button click.
-     * Removes the item entirely from the cart.
-     * Checks if the cart becomes empty after the operation.
-     *
-     * @param position Index of the item to remove
-     */
     override fun onRemoveItem(position: Int) {
         model.removeItem(position)
         view.showMessage("Item removed from cart")
@@ -70,35 +42,39 @@ class CartPresenter(val view: CartContract.View) : CartContract.Presenter {
     }
 
     /**
-     * Handle checkout button click.
-     * In a real app this would navigate to a checkout flow.
+     * Checkout flow:
+     * 1. Validate cart is not empty
+     * 2. Create order via Model (clears cart internally)
+     * 3. Show success message
+     * 4. Navigate to Orders (special method that finishes Cart)
      */
     override fun onCheckoutClicked() {
-        view.showMessage("Proceeding to checkout...")
+        if (model.isCartEmpty()) {
+            view.showMessage("Your cart is empty")
+            return
+        }
+
+        val newOrder = model.checkout()
+        view.showMessage("Order placed: ${newOrder.orderNumber}")
+        view.navigateToOrdersAfterCheckout()
     }
 
     /**
-     * Handle bottom navigation item selection.
-     *
-     * @param itemId The menu item ID that was selected
+     * Handle bottom navigation selection.
+     * Delegates to NavigationPresenterHelper for DRY logic.
      */
-    override fun onNavigationItemSelected(itemId: Int) {
-        when (itemId) {
-            R.id.nav_home -> view.navigateToDashboard()
-            R.id.nav_categories -> view.showMessage("Categories")
-            R.id.nav_orders -> view.showMessage("Orders")
-            R.id.nav_cart -> { /* Already on cart */ }
-            R.id.nav_profile -> view.showMessage("Profile")
-        }
+    override fun onNavigationItemSelected(destination: NavDestination) {
+        NavigationPresenterHelper.handleNavigation(
+            view = view as NavigableView,
+            destination = destination,
+            currentScreen = NavDestination.CART
+        )
     }
 
     // -------------------------------------------------------------------------
     // Private helpers
     // -------------------------------------------------------------------------
 
-    /**
-     * Refresh the cart items list, badge count, and order summary.
-     */
     fun refreshCartDisplay() {
         val items = model.getCartItems()
         view.showCartItems(items)
@@ -106,10 +82,6 @@ class CartPresenter(val view: CartContract.View) : CartContract.Presenter {
         updateSummary()
     }
 
-    /**
-     * Check if the cart is now empty after a removal/decrease.
-     * If empty, switch to empty state. Otherwise refresh normally.
-     */
     fun checkEmptyAndRefresh() {
         if (model.isCartEmpty()) {
             view.showEmptyState()
@@ -119,10 +91,6 @@ class CartPresenter(val view: CartContract.View) : CartContract.Presenter {
         }
     }
 
-    /**
-     * Calculate and format the order summary values,
-     * then push them to the View.
-     */
     fun updateSummary() {
         val subtotal = model.getSubtotal()
         val deliveryFee = model.deliveryFee

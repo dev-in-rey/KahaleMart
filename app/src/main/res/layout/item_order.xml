@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Order Item Layout for RecyclerView -->
+<!-- Location: app/src/main/res/layout/item_order.xml -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_order_card"
+    android:padding="14dp"
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
+    android:layout_marginBottom="12dp">
+
+    <!-- Top Row: Image + Order Info -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- Order Image Placeholder -->
+        <ImageView
+            android:id="@+id/imageviewOrderProduct"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:scaleType="centerCrop"
+            android:background="@drawable/bg_order_image_placeholder"
+            android:contentDescription="Order image"/>
+
+        <!-- Order Info Column -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingStart="12dp">
+
+            <!-- Order Number -->
+            <TextView
+                android:id="@+id/textviewOrderNumber"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Order #KM-2024-001"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#333333"/>
+
+            <!-- Order Date -->
+            <TextView
+                android:id="@+id/textviewOrderDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="March 6, 2026"
+                android:textSize="12sp"
+                android:textColor="#999999"
+                android:layout_marginTop="2dp"/>
+
+            <!-- Status Badge -->
+            <TextView
+                android:id="@+id/textviewOrderStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✓ Delivered"
+                android:textSize="12sp"
+                android:textColor="#2E7D32"
+                android:background="@drawable/bg_status_delivered"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp"
+                android:layout_marginTop="6dp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Bottom Row: Item Count + Price + View Details -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="12dp">
+
+        <!-- Items + Price Column -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- Item Count -->
+            <TextView
+                android:id="@+id/textviewOrderItemCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="5 items"
+                android:textSize="12sp"
+                android:textColor="#2E7D32"/>
+
+            <!-- Total Price -->
+            <TextView
+                android:id="@+id/textviewOrderTotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="$42.95"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#333333"
+                android:layout_marginTop="2dp"/>
+
+        </LinearLayout>
+
+        <!-- View Details Button -->
+        <TextView
+            android:id="@+id/buttonViewDetails"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="View Details"
+            android:textSize="13sp"
+            android:textColor="#333333"
+            android:gravity="center"
+            android:background="@drawable/bg_view_details_button"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"/>
+
+    </LinearLayout>
+
+</LinearLayout>

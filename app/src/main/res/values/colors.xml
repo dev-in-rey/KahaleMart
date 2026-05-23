@@ -3,13 +3,21 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- KahaleMart Brand Colors -->
+    <!-- KahaleMart Brand Colors (Light Mode) -->
     <color name="primaryGreen">#2E7D32</color>
+    <color name="primaryGreenDark">#1B5E20</color>
+    <color name="primaryGreenLight">#66BB6A</color>
     <color name="backgroundCream">#FFF8E1</color>
     <color name="textDark">#333333</color>
     <color name="textGray">#666666</color>
+    <color name="textLight">#F5F5F5</color>
     <color name="hintGray">#AAAAAA</color>
     <color name="iconGray">#999999</color>
     <color name="inputBorder">#E0E0E0</color>
     <color name="heroPlaceholder">#C8E6C9</color>
+
+    <!-- Dark Mode specific colors -->
+    <color name="backgroundDark">#121212</color>
+    <color name="surfaceDark">#1E1E1E</color>
+    <color name="cardDark">#2C2C2C</color>
 </resources>

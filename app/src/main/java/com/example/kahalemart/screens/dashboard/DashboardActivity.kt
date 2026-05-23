@@ -1,6 +1,5 @@
 package com.example.kahalemart.screens.dashboard
 
-import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -12,7 +11,9 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.kahalemart.R
 import com.example.kahalemart.data.models.Category
 import com.example.kahalemart.data.models.Product
-import com.example.kahalemart.screens.cart.CartActivity
+import com.example.kahalemart.utils.BottomNavHelper
+import com.example.kahalemart.utils.NavDestination
+import com.example.kahalemart.utils.NavigableView
 import com.example.kahalemart.utils.showToast
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
@@ -21,16 +22,9 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
  * Location: app/src/main/java/com/example/kahalemart/screens/dashboard/DashboardActivity.kt
  *
  * VIEW LAYER in MVP architecture.
- * Responsibilities:
- * - Render the home screen (search, categories, promo banner, product grid, bottom nav)
- * - Capture user interactions and forward them to the Presenter
- * - Update UI based on Presenter instructions (no business logic here)
- *
- * Category filtering flow:
- *   User taps category → onCategorySelected(id) → Presenter filters → showFilteredProducts()
- *   → productGridAdapter.updateProducts() → RecyclerView refreshes
+ * Implements NavigableView for centralized bottom navigation handling.
  */
-class DashboardActivity : AppCompatActivity(), DashboardContract.View {
+class DashboardActivity : AppCompatActivity(), DashboardContract.View, NavigableView {
 
     var presenter: DashboardPresenter? = null
 
@@ -67,12 +61,9 @@ class DashboardActivity : AppCompatActivity(), DashboardContract.View {
         recyclerviewProducts = findViewById(R.id.recyclerviewProducts)
         bottomNavigation = findViewById(R.id.bottomNavigation)
 
-        // Horizontal linear layout for categories
         recyclerviewCategories?.layoutManager = LinearLayoutManager(
             this, LinearLayoutManager.HORIZONTAL, false
         )
-
-        // 2-column grid for products
         recyclerviewProducts?.layoutManager = GridLayoutManager(this, 2)
     }
 
@@ -87,33 +78,40 @@ class DashboardActivity : AppCompatActivity(), DashboardContract.View {
     }
 
     fun setupBottomNavigation() {
-        bottomNavigation?.setOnItemSelectedListener { item ->
-            presenter?.onNavigationItemSelected(item.itemId)
-            true
+        BottomNavHelper.setupWithSync(bottomNavigation, R.id.nav_home) { destination ->
+            presenter?.onNavigationItemSelected(destination)
         }
+    }
+
+    /**
+     * Re-sync the active tab when this Activity comes back to the foreground.
+     * Also refresh products to pick up any new items added by the Seller.
+     */
+    override fun onResume() {
+        super.onResume()
+        BottomNavHelper.syncActiveTab(bottomNavigation, R.id.nav_home)
+        presenter?.refreshProducts()
+    }
+
+    // -------------------------------------------------------------------------
+    // NavigableView implementation (centralized navigation)
+    // -------------------------------------------------------------------------
+
+    override fun navigateTo(destination: NavDestination) {
+        BottomNavHelper.navigateTo(this, destination)
     }
 
     // -------------------------------------------------------------------------
     // DashboardContract.View implementation
     // -------------------------------------------------------------------------
 
-    /**
-     * VIEW LAYER: Populate the horizontal category RecyclerView.
-     * Called once on initial load.
-     */
     override fun displayCategories(categories: List<Category>) {
         categoryAdapter = CategoryAdapter(categories) { category ->
-            // Forward the category id to the Presenter for filter logic
             presenter?.onCategorySelected(category.id)
         }
         recyclerviewCategories?.adapter = categoryAdapter
     }
 
-    /**
-     * VIEW LAYER: Populate the product grid on initial load.
-     * Creates the adapter the first time; subsequent updates go through
-     * showFilteredProducts() to keep the two paths distinct.
-     */
     override fun displayProducts(products: List<Product>) {
         productGridAdapter = ProductGridAdapter(
             products,
@@ -127,21 +125,10 @@ class DashboardActivity : AppCompatActivity(), DashboardContract.View {
         recyclerviewProducts?.adapter = productGridAdapter
     }
 
-    /**
-     * VIEW LAYER: Update the product grid with a filtered list.
-     * Called by the Presenter after every category or search change.
-     * Uses DiffUtil-friendly updateProducts() on the adapter for smooth updates.
-     */
     override fun showFilteredProducts(products: List<Product>) {
         productGridAdapter?.updateProducts(products)
     }
 
-    /**
-     * VIEW LAYER: Reflect the active category selection in the category row.
-     * Delegates the visual change to the adapter so the Activity stays UI-only.
-     *
-     * @param selectedCategoryId The id of the active filter, or null to clear all
-     */
     override fun updateSelectedCategoryUi(selectedCategoryId: String?) {
         categoryAdapter?.setSelectedCategory(selectedCategoryId)
     }
@@ -154,18 +141,7 @@ class DashboardActivity : AppCompatActivity(), DashboardContract.View {
         showToast(message)
     }
 
-    override fun showNavigationMessage(message: String) {
-        showToast(message)
-    }
-
     override fun showMessage(message: String) {
         showToast(message)
-    }
-
-    /**
-     * VIEW LAYER: Navigate to the Cart screen via Intent.
-     */
-    override fun navigateToCart() {
-        startActivity(Intent(this, CartActivity::class.java))
     }
 }

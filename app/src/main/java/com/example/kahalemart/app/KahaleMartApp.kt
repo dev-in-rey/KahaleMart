@@ -2,57 +2,44 @@ package com.example.kahalemart.app
 
 import android.app.Application
 import android.util.Log
-import com.example.kahalemart.data.models.Product
+import androidx.appcompat.app.AppCompatDelegate
+import com.example.kahalemart.data.repository.PreferencesRepository
 
+/**
+ * KahaleMart Application Class
+ * Location: app/src/main/java/com/example/kahalemart/app/KahaleMartApp.kt
+ *
+ * Initializes app-wide components on startup:
+ * - PreferencesRepository (SharedPreferences access)
+ * - Dark Mode theme (reads saved preference and applies before any Activity renders)
+ *
+ * The theme is applied in onCreate() which runs before any Activity's onCreate(),
+ * ensuring the correct theme is active from the very first frame.
+ */
 class KahaleMartApp : Application() {
 
-    private var loggedInUsername = ""
-    private var shoppingCart = mutableListOf<Product>()
-    
     override fun onCreate() {
         super.onCreate()
         Log.e("KahaleMartApp", "KahaleMartApp:onCreate() is called")
+
+        // Initialize PreferencesRepository with application context
+        PreferencesRepository.init(this)
+
+        // Apply saved dark mode preference immediately on app start
+        // This runs before any Activity renders, preventing theme flicker
+        applyThemeFromPreferences()
     }
 
-    fun getLoggedInUsername() = this.loggedInUsername
-    
-    fun setLoggedInUsername(username: String) {
-        this.loggedInUsername = username
-    }
-    
-    fun isUserLoggedIn() = this.loggedInUsername.isNotEmpty()
-    
-    fun logout() {
-        this.loggedInUsername = ""
-        this.shoppingCart.clear()
-    }
-
-    fun getShoppingCart() = this.shoppingCart
-    
-    fun addToCart(product: Product) {
-        this.shoppingCart.add(product)
-        Log.e("KahaleMartApp", "Added to cart: ${product.name}")
-    }
-    
-    fun removeFromCart(product: Product) {
-        this.shoppingCart.remove(product)
-        Log.e("KahaleMartApp", "Removed from cart: ${product.name}")
-    }
-    
-    fun clearCart() {
-        this.shoppingCart.clear()
-        Log.e("KahaleMartApp", "Cart cleared")
-    }
-    
-    fun getCartItemCount() = this.shoppingCart.size
-    
-    fun getCartTotal(): Double {
-        var total = 0.0
-        for (product in shoppingCart) {
-            // Remove $ sign and convert to double
-            val priceString = product.price.replace("$", "")
-            total += priceString.toDoubleOrNull() ?: 0.0
+    /**
+     * Read the saved dark mode preference and apply the corresponding theme.
+     * Called once on app startup.
+     */
+    fun applyThemeFromPreferences() {
+        val isDarkMode = PreferencesRepository.isDarkModeEnabled()
+        if (isDarkMode) {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+        } else {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
         }
-        return total
     }
 }

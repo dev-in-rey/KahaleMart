@@ -1,7 +1,23 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+
+    <!-- Base application theme (Dark Mode) -->
     <style name="Base.Theme.KahaleMart" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <!-- Primary brand color (slightly lighter green for dark backgrounds) -->
+        <item name="colorPrimary">@color/primaryGreenLight</item>
+        <item name="colorPrimaryVariant">@color/primaryGreen</item>
+        <item name="colorOnPrimary">@color/black</item>
+
+        <!-- Secondary color -->
+        <item name="colorSecondary">@color/primaryGreenLight</item>
+        <item name="colorOnSecondary">@color/black</item>
+
+        <!-- Background and surface (dark) -->
+        <item name="android:colorBackground">@color/backgroundDark</item>
+        <item name="colorSurface">@color/surfaceDark</item>
+        <item name="colorOnSurface">@color/textLight</item>
+
+        <!-- Status bar -->
+        <item name="android:statusBarColor">@color/backgroundDark</item>
     </style>
+
 </resources>

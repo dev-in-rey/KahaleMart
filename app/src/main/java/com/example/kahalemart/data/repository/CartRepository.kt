@@ -12,8 +12,8 @@ import com.example.kahalemart.data.models.Product
  */
 object CartRepository {
 
-    // In-memory cart storage
-    val cartItems = mutableListOf<CartItem>()
+    // In-memory cart storage (private to avoid JVM getter name clash)
+    private val cartItems = mutableListOf<CartItem>()
 
     /**
      * Add a product to the cart.
